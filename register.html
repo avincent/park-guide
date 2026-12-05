@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f4" />
+  <title>Create an account — ParkGuide</title>
+  <link rel="icon" type="image/png" href="parkguide.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--ink:#17251e;--muted:#65736b;--green:#245c43;--orange:#e88736;--paper:#f7f8f4;--line:#e4e9df}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+    header{height:74px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;text-decoration:none;font:800 21px 'Manrope',sans-serif;letter-spacing:-.8px}.brand img{width:42px;height:38px;object-fit:contain;margin-right:9px}.park{color:var(--orange)}.guide{color:var(--green)}
+    .back{color:var(--green);font-size:14px;font-weight:700;text-decoration:none}
+    main{min-height:calc(100vh - 74px);padding:42px 20px;display:grid;place-items:center;background:radial-gradient(ellipse at 88% 10%,#e9f0e2 0,transparent 38%),var(--paper)}
+    .card{width:min(100%,500px);padding:38px 40px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 65px #17251e12}
+    .eyebrow{color:var(--green);font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}h1{margin:9px 0 8px;font:800 32px/1.2 'Manrope',sans-serif;letter-spacing:-1px}.intro{margin:0 0 23px;color:var(--muted);font-size:14px;line-height:1.6}
+    .role-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.role-option{position:relative}.role-option input{position:absolute;opacity:0;pointer-events:none}.role-option span{display:block;padding:12px;border:1px solid var(--line);border-radius:11px;text-align:center;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}.role-option input:checked+span{border-color:var(--green);background:#edf4e8;color:var(--green)}.role-option input:focus-visible+span{outline:3px solid #245c4333}
+    label.field-label{display:block;margin:15px 0 7px;font-size:13px;font-weight:700}.field{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:#fcfdfa;color:var(--ink);font:inherit;font-size:14px}.field:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px #245c4317}
+    .submit{width:100%;height:49px;margin-top:22px;border:0;border-radius:999px;background:var(--green);color:white;font:700 14px 'DM Sans',sans-serif;cursor:pointer}.submit:hover{background:#194832}.form-note{display:none;margin-top:15px;padding:12px;border-radius:10px;background:#fff4e8;color:#774d23;font-size:12px;line-height:1.5}.form-note.show{display:block}.switch{margin:20px 0 0;text-align:center;color:var(--muted);font-size:13px}.switch a{color:var(--green);font-weight:700;text-decoration:none}.switch a:hover{text-decoration:underline}
+    @media(max-width:520px){header{height:64px;padding:0 18px}.card{padding:29px 22px;border-radius:20px}main{min-height:calc(100vh - 64px);padding:25px 16px}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="home.html"><img src="parkguide.png" alt="" /><span class="park">Park</span>&nbsp;<span class="guide">Guide</span></a><a class="back" href="home.html">← Home</a></header>
+  <main><section class="card" aria-labelledby="register-title"><div class="eyebrow">Get started</div><h1 id="register-title">Create your account</h1><p class="intro">Join ParkGuide to find parking or share a space with drivers nearby.</p>
+    <form id="register-form"><label class="field-label">I want to</label><div class="role-options"><label class="role-option"><input type="radio" name="account-type" value="driver" checked /><span>Find parking</span></label><label class="role-option"><input type="radio" name="account-type" value="owner" /><span>List a space</span></label></div>
+      <label class="field-label" for="name">Full name</label><input class="field" id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+      <label class="field-label" for="email">Email address</label><input class="field" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      <label class="field-label" for="password">Password</label><input class="field" id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+      <label class="field-label" for="confirm-password">Confirm password</label><input class="field" id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again" required />
+      <button class="submit" type="submit">Create account</button><div id="form-note" class="form-note" role="status"></div>
+    </form><p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+  </section></main>
+  <script>
+    const params=new URLSearchParams(location.search);
+    if(params.get('type')==='owner')document.querySelector('input[name="account-type"][value="owner"]').checked=true;
+    document.getElementById('register-form').addEventListener('submit',function(event){
+      event.preventDefault();
+      const password=document.getElementById('password');
+      const confirm=document.getElementById('confirm-password');
+      const note=document.getElementById('form-note');
+      if(password.value!==confirm.value){confirm.setCustomValidity('Passwords do not match.');confirm.reportValidity();return;}
+      confirm.setCustomValidity('');
+      note.textContent='Your details are valid. This standalone page needs a backend account service to create and save your account.';
+      note.classList.add('show');
+    });
+    document.getElementById('confirm-password').addEventListener('input',function(){this.setCustomValidity('');});
+  </script>
+</body>
+</html>

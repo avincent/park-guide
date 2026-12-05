@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8f4" />
+  <meta name="description" content="Find a better place to park. ParkGuide helps drivers discover and reserve parking, and helps space owners share their spots." />
+  <title>ParkGuide — Your place to park</title>
+  <link rel="icon" type="image/png" href="parkguide.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#17251e; --muted:#65736b; --green:#245c43; --lime:#c6e77b; --paper:#f7f8f4; --line:#e4e9df; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:'DM Sans',sans-serif; }
+    h1,h2,h3,.brand { font-family:'Manrope',sans-serif; }
+    a { color:inherit; }
+    .site-nav { max-width:1200px; margin:auto; padding:20px 28px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; color:var(--ink); text-decoration:none; }
+    .brand img { display:block; width:46px; height:40px; object-fit:contain; }
+    .brand-name { margin-left:9px; font-size:21px; font-weight:800; letter-spacing:-.8px; white-space:nowrap; }
+    .brand-name .park { color:#e88736; }
+    .brand-name .guide { color:var(--green); }
+    .brand-mark { display:grid; place-items:center; width:36px; height:36px; background:var(--green); color:var(--lime); border-radius:12px; font-size:19px; }
+    .nav-links { display:flex; align-items:center; gap:32px; }
+    .nav-links a { text-decoration:none; color:#46544b; font-size:14px; font-weight:600; }
+    .nav-links a:hover { color:var(--green); }
+    .nav-actions { display:flex; align-items:center; gap:18px; }
+    .nav-login { text-decoration:none; color:var(--ink); font-size:14px; font-weight:700; }
+    .btn-guide { border:0; border-radius:999px; padding:12px 20px; color:white; background:var(--green); font-size:14px; font-weight:700; text-decoration:none; transition:transform .2s,background .2s; }
+    .btn-guide:hover { color:white; background:#194832; transform:translateY(-1px); }
+    .hero { max-width:1200px; margin:26px auto 0; padding:40px 28px 75px; display:grid; grid-template-columns:1fr 1.02fr; gap:54px; align-items:center; }
+    .eyebrow { color:var(--green); display:flex; align-items:center; gap:9px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1.3px; }
+    .eyebrow i { font-size:16px; }
+    h1 { max-width:590px; margin:22px 0 18px; font-size:clamp(46px,6vw,72px); font-weight:800; letter-spacing:-4px; line-height:1.04; }
+    h1 span { color:var(--green); }
+    .hero-copy { max-width:475px; color:var(--muted); font-size:17px; line-height:1.75; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:29px; }
+    .btn-dark { padding:15px 23px; }
+    .btn-quiet { padding:13px 18px; text-decoration:none; font-size:14px; font-weight:700; }
+    .btn-quiet i { margin-left:7px; }
+    .trust-row { display:flex; align-items:center; gap:13px; margin-top:34px; color:var(--muted); font-size:12px; }
+    .avatar-stack { display:flex; padding-left:5px; }
+    .avatar { display:grid; place-items:center; width:31px; height:31px; margin-left:-5px; border:2px solid var(--paper); border-radius:50%; color:#284635; background:#d9e8cb; font-size:10px; font-weight:700; }
+    .avatar:nth-child(2) { background:#ead9c4; }.avatar:nth-child(3) { background:#d9e5eb; }.avatar:nth-child(4) { background:#e7d6dd; }
+    .trust-row strong { color:var(--ink); }
+    .hero-visual { min-height:520px; position:relative; display:flex; align-items:center; justify-content:center; }
+    .app-preview { display:block; width:auto; height:min(70vh,650px); max-width:100%; object-fit:contain; border:8px solid #fff; border-radius:28px; background:#fff; box-shadow:0 24px 70px #16271c25; }
+    .section { padding:83px 28px; }.section-inner { max-width:1120px; margin:auto; }
+    .section-label { color:var(--green); font-size:12px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; }
+    .section h2 { max-width:570px; margin:12px 0; font-size:clamp(32px,4vw,46px); font-weight:800; letter-spacing:-2px; line-height:1.12; }
+    .section-intro { max-width:510px; color:var(--muted); font-size:15px; line-height:1.7; }
+    .how { background:#fff; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:42px; }
+    .step { padding:25px 24px 26px; border:1px solid var(--line); border-radius:19px; background:#fff; }
+    .step-number { display:grid; place-items:center; width:43px; height:43px; border-radius:14px; background:#eef4e8; color:var(--green); font-size:17px; }
+    .step h3 { margin:20px 0 8px; font-size:18px; font-weight:800; letter-spacing:-.4px; }
+    .step p { margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+    .owner-cta { display:flex; align-items:center; justify-content:space-between; gap:30px; margin-top:25px; padding:31px 34px; border-radius:20px; color:#fff; background:var(--green); }
+    .owner-cta h3 { margin:0 0 5px; font-size:21px; font-weight:800; }.owner-cta p { margin:0; color:#d5e2d7; font-size:14px; }
+    .owner-cta .btn-guide { flex:none; color:var(--ink); background:var(--lime); }
+    .faq-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:start; }
+    .faq-list { border-top:1px solid var(--line); }.faq-item { padding:20px 0; border-bottom:1px solid var(--line); }
+    .faq-item summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; font-weight:700; font-size:15px; }
+    .faq-item summary::-webkit-details-marker { display:none; }.faq-item summary i { color:var(--green); transition:transform .2s; }.faq-item[open] summary i { transform:rotate(45deg); }
+    .faq-item p { max-width:550px; margin:12px 28px 0 0; color:var(--muted); font-size:14px; line-height:1.7; }
+    .contact-strip { padding:35px 28px; background:#edf2e8; }.contact-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:20px; }.contact-inner strong { font:800 18px 'Manrope',sans-serif; }.contact-inner span { display:block; color:var(--muted); margin-top:4px; font-size:13px; }
+    footer { padding:26px 28px; background:#17251e; color:#c5d0c8; }.footer-inner { max-width:1120px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }.footer-brand { color:#fff; }.footer-brand img { background:#fff; border-radius:6px; padding:3px; }.footer-note { font-size:12px; }
+    .modal-content { border:0; border-radius:18px; overflow:hidden; }.modal-header { background:var(--green); color:white; }.modal-header .close { color:white; text-shadow:none; opacity:1; }.modal-footer .btn-warning { background:var(--lime); border-color:var(--lime); color:var(--ink); font-weight:700; }
+    @media(max-width:850px) { .nav-links { gap:18px; }.hero { grid-template-columns:1fr; gap:28px; padding-top:28px; }.hero-copy { max-width:560px; }.hero-visual { max-width:650px; width:100%; margin:auto; }.steps { gap:14px; }.step { padding:20px 17px; }.faq-grid { gap:30px; } }
+    @media(max-width:620px) { .site-nav { padding:15px 19px; flex-wrap:wrap; gap:14px; }.nav-links { order:3; width:100%; justify-content:space-between; padding:9px 0 0; border-top:1px solid var(--line); }.nav-links a { font-size:12px; }.nav-actions { gap:12px; }.nav-login { font-size:13px; }.nav-actions .btn-guide { padding:10px 14px; font-size:12px; }.hero { padding:27px 20px 56px; }.hero h1 { letter-spacing:-2.5px; }.hero-copy { font-size:15px; }.hero-visual { min-height:0; margin-top:10px; }.app-preview { height:min(72vh,570px); border-width:6px; border-radius:23px; }.section { padding:62px 20px; }.steps { grid-template-columns:1fr; }.owner-cta { align-items:flex-start; flex-direction:column; padding:25px; }.faq-grid { grid-template-columns:1fr; gap:20px; }.contact-inner,.footer-inner { align-items:flex-start; flex-direction:column; }.footer-inner { gap:13px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="home.html"><img src="parkguide.png" alt="" /><span class="brand-name"><span class="park">Park</span> <span class="guide">Guide</span></span></a>
+      <div class="nav-links"><a href="map.html">Explore map</a><a href="#how-it-works">How it works</a><a href="#for-owners">For space owners</a><a href="#faq">FAQ</a></div>
+      <div class="nav-actions"><a class="nav-login" href="login.html">Log in</a><a class="btn-guide" href="register.html">Create account</a></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="get-started">
+      <div>
+        <div class="eyebrow"><i class="bi bi-compass"></i> Parking, pointed in the right direction</div>
+        <h1>Find your spot.<br /><span>Enjoy the ride.</span></h1>
+        <p class="hero-copy">Less circling, more arriving. Discover convenient parking near where you’re going, and make every trip a little easier.</p>
+        <div class="hero-actions"><a class="btn-guide btn-dark" href="map.html">Explore parking map <i class="bi bi-arrow-right"></i></a><a class="btn-quiet" href="#how-it-works">See how it works <i class="bi bi-play-circle"></i></a></div>
+        <div class="trust-row"><span class="float-icon"><i class="bi bi-geo-alt"></i></span><span><strong>Start with the map</strong><br />Explore mapped parking locations near you.</span></div>
+      </div>
+      <div class="hero-visual"><img class="app-preview" src="parkguidemap.png" alt="ParkGuide mobile app preview showing a parking map and nearby parking spaces in San Fernando, La Union" /></div>
+    </section>
+
+    <section class="section how" id="how-it-works">
+      <div class="section-inner">
+        <div class="section-label">A smoother way to park</div>
+        <h2>Get there without the guesswork.</h2>
+        <p class="section-intro">From the first search to the final stop, ParkGuide helps bring parking and your plans together.</p>
+        <div class="steps">
+          <article class="step"><span class="step-number"><i class="bi bi-search"></i></span><h3>Look around</h3><p>Explore listed parking spaces and find an option near the place you want to be.</p></article>
+          <article class="step"><span class="step-number"><i class="bi bi-calendar2-check"></i></span><h3>Choose your spot</h3><p>Review the details and make a reservation that works for your plans.</p></article>
+          <article class="step"><span class="step-number"><i class="bi bi-car-front"></i></span><h3>Arrive with ease</h3><p>Follow your booking details, park, and spend your time where you meant to go.</p></article>
+        </div>
+        <div class="owner-cta" id="for-owners"><div><h3>Have a parking space to share?</h3><p>List your space on ParkGuide and help drivers find a place nearby.</p></div><a class="btn-guide" href="register.html?type=owner">List your space <i class="bi bi-arrow-up-right"></i></a></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-inner faq-grid">
+        <div><div class="section-label">Good to know</div><h2>A few quick answers.</h2><p class="section-intro">Everything you need to get started with ParkGuide.</p></div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>What is ParkGuide? <i class="bi bi-plus-lg"></i></summary><p>ParkGuide connects drivers looking for parking with space owners who have a spot to share.</p></details>
+          <details class="faq-item"><summary>How do I find a parking space? <i class="bi bi-plus-lg"></i></summary><p>Create an account or log in to browse available listings, view their details, and make a reservation.</p></details>
+          <details class="faq-item"><summary>Can I list my own parking space? <i class="bi bi-plus-lg"></i></summary><p>Yes. Register as an owner to create and manage a listing for your available parking space.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-strip" id="contact"><div class="contact-inner"><div><strong>Need a hand finding your way?</strong><span>Start with the answers to common parking questions.</span></div><a class="btn-guide" href="#faq">Visit the FAQ <i class="bi bi-arrow-right"></i></a></div></section>
+  </main>
+  <footer><div class="footer-inner"><a class="brand footer-brand" href="home.html"><img src="parkguide.png" alt="" /><span class="brand-name"><span class="park">Park</span> <span class="guide">Guide</span></span></a><span class="footer-note">© 2026 ParkGuide. Find your place, enjoy the ride.</span></div></footer>
+</body>
+</html>

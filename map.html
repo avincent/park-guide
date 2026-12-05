@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f4" />
+  <title>Explore parking — ParkGuide</title>
+  <link rel="icon" type="image/png" href="parkguide.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+  <style>
+    :root{--ink:#17251e;--muted:#66746c;--green:#245c43;--lime:#c6e77b;--paper:#f7f8f4;--line:#e5eae2}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:'DM Sans',sans-serif}
+    header{height:68px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;text-decoration:none;font:800 21px 'Manrope',sans-serif;letter-spacing:-.8px}.brand img{display:block;width:42px;height:38px;object-fit:contain;margin-right:9px}.brand .park{color:#e88736}.brand .guide{color:var(--green)}.back-link{color:var(--green);font-weight:700;text-decoration:none;font-size:14px}.back-link:hover{text-decoration:underline}
+    .layout{height:calc(100vh - 68px);min-height:470px;display:grid;grid-template-columns:350px 1fr}
+    aside{z-index:500;overflow:auto;padding:25px 21px;background:#fff;border-right:1px solid var(--line)}
+    .eyebrow{color:var(--green);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px}
+    h1{margin:8px 0 7px;font:800 26px/1.2 'Manrope',sans-serif;letter-spacing:-.8px}.intro{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .searchbox{display:flex;align-items:center;gap:9px;margin:20px 0 14px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:#fbfcfa;color:var(--muted)}
+    .searchbox:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #245c4314}.searchbox input{width:100%;height:43px;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:13px}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}.count{padding:10px 8px;border:1px solid var(--line);border-radius:11px;background:#fff}.count strong{display:block;font:700 19px 'Manrope',sans-serif}.count span{color:var(--muted);font-size:10px}.count.available strong{color:var(--green)}.count.reserved strong{color:#aa782b}.count.occupied strong{color:#9d5347}
+    .results-heading{display:flex;justify-content:space-between;align-items:center;padding:13px 0 8px;border-top:1px solid var(--line);font-weight:700;font-size:12px}.results-heading span{color:var(--muted);font-weight:500}
+    .spot-list{display:grid;gap:8px}.spot{width:100%;padding:12px;text-align:left;color:inherit;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}.spot:hover,.spot.active{border-color:#9bb893;background:#f7faf4}.spot-name{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-size:13px;font-weight:700}.spot-name span:first-child{line-height:1.4}.badge{flex:none;padding:4px 7px;border-radius:99px;background:#edf4e8;color:var(--green);font-size:9px;font-weight:700;text-transform:capitalize}.badge.reserved{background:#f8f0dd;color:#93681f}.badge.occupied{background:#f7e9e5;color:#94493c}.spot-coords{display:block;margin-top:6px;color:var(--muted);font-size:10px}.empty{padding:18px 10px;color:var(--muted);text-align:center;font-size:13px;line-height:1.6}
+    .map-wrap{position:relative;min-width:0}#map{position:absolute;inset:0;background:#e9efe4}.map-credit{position:absolute;right:12px;bottom:12px;z-index:400;padding:6px 9px;border-radius:7px;background:#fffE;color:#59665f;font-size:10px;box-shadow:0 2px 8px #17251e16}
+    @media(max-width:760px){header{height:62px;padding:0 17px}.brand img{width:38px;height:34px}.brand{font-size:19px}.layout{height:auto;min-height:calc(100vh - 62px);grid-template-columns:1fr;grid-template-rows:minmax(300px,42vh) 1fr}.map-wrap{grid-row:1}#map{position:absolute;inset:0}aside{grid-row:2;overflow:visible;padding:22px 18px;border-right:0;border-top:1px solid var(--line)}.spot-list{grid-template-columns:repeat(2,minmax(0,1fr))}.map-credit{bottom:8px}}
+    @media(max-width:440px){.back-link{font-size:12px}.spot-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="home.html"><img src="parkguide.png" alt="" /><span class="park">Park</span>&nbsp;<span class="guide">Guide</span></a><a class="back-link" href="home.html"><i aria-hidden="true">←</i> Back to home</a></header>
+  <main class="layout">
+    <aside aria-label="Parking locations">
+      <div class="eyebrow">ParkGuide map</div><h1>Parking nearby</h1><p class="intro">Explore parking locations around La Union. Select a location to center the map.</p>
+      <label class="searchbox"><i class="bi bi-search" aria-hidden="true">⌕</i><input id="location-search" type="search" placeholder="Search locations" aria-label="Search parking locations" /></label>
+      <div class="summary" aria-label="Parking location counts"><div class="count available"><strong id="count-available">0</strong><span>Available</span></div><div class="count reserved"><strong id="count-reserved">0</strong><span>Reserved</span></div><div class="count occupied"><strong id="count-occupied">0</strong><span>Occupied</span></div></div>
+      <div class="results-heading">Locations <span id="result-count">0 places</span></div>
+      <div id="spot-list" class="spot-list" aria-live="polite"></div>
+    </aside>
+    <section class="map-wrap" aria-label="Interactive parking map"><div id="map"></div><span class="map-credit">Tiles © Esri, HERE, Garmin, OpenStreetMap contributors</span></section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+  <script>
+    const locations = [
+      { name: 'San Fernando City Center', status: 'available', latitude: 16.6156, longitude: 120.3199 },
+      { name: 'Poro Point', status: 'available', latitude: 16.6017, longitude: 120.2862 },
+      { name: 'San Juan Beachfront', status: 'reserved', latitude: 16.6688, longitude: 120.3291 },
+      { name: 'Bauang Town Plaza', status: 'occupied', latitude: 16.5296, longitude: 120.3334 },
+      { name: 'Bacnotan Market', status: 'available', latitude: 16.7237, longitude: 120.3511 },
+      { name: 'La Union Provincial Capitol', status: 'reserved', latitude: 16.6150, longitude: 120.3181 }
+    ];
+    const map = L.map('map', { zoomControl: false }).setView([16.6156, 120.3199], 13);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap contributors'
+    }).addTo(map);
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    const colors = { available: '#245c43', occupied: '#aa594c', reserved: '#b38230', unknown: '#748078' };
+    const markers = [];
+    const list = document.getElementById('spot-list');
+    const search = document.getElementById('location-search');
+    const normalized = (value) => String(value || 'unknown').toLowerCase();
+    const counts = { available: 0, occupied: 0, reserved: 0 };
+
+    locations.forEach((location) => {
+      const status = normalized(location.status);
+      if (Object.hasOwn(counts, status)) counts[status] += 1;
+      const lat = Number(location.latitude);
+      const lon = Number(location.longitude);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+      const marker = L.circleMarker([lat, lon], { radius: 9, color: '#fff', weight: 3, fillColor: colors[status] || colors.unknown, fillOpacity: 1 });
+      marker.bindPopup(`<strong>${escapeHTML(location.name || 'Parking location')}</strong><br>${escapeHTML(location.status || 'Status unknown')}`);
+      marker.addTo(map);
+      markers.push({ location, marker, status });
+    });
+
+    Object.entries(counts).forEach(([status, count]) => document.getElementById(`count-${status}`).textContent = count);
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    }
+
+    function renderLocations() {
+      const query = search.value.trim().toLowerCase();
+      const visible = markers.filter(({ location }) => String(location.name || '').toLowerCase().includes(query));
+      list.replaceChildren();
+      document.getElementById('result-count').textContent = `${visible.length} ${visible.length === 1 ? 'place' : 'places'}`;
+      if (!visible.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = query ? 'No locations match that search. Try another name.' : 'No mapped parking locations yet. Check back soon.';
+        list.append(empty);
+      }
+      visible.forEach(({ location, marker, status }) => {
+        const button = document.createElement('button');
+        button.className = 'spot';
+        button.type = 'button';
+        button.innerHTML = `<span class="spot-name"><span>${escapeHTML(location.name || 'Parking location')}</span><span class="badge ${escapeHTML(status)}">${escapeHTML(location.status || 'Unknown')}</span></span><span class="spot-coords">${Number(location.latitude).toFixed(4)}, ${Number(location.longitude).toFixed(4)}</span>`;
+        button.addEventListener('click', () => {
+          document.querySelectorAll('.spot.active').forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          map.flyTo(marker.getLatLng(), 16, { duration: .7 });
+          marker.openPopup();
+        });
+        list.append(button);
+      });
+    }
+    search.addEventListener('input', renderLocations);
+    renderLocations();
+    if (markers.length) map.fitBounds(L.featureGroup(markers.map(({ marker }) => marker)).getBounds().pad(.18), { maxZoom: 15 });
+    setTimeout(() => map.invalidateSize(), 80);
+  </script>
+</body>
+</html>
