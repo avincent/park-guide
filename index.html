@@ -18,15 +18,16 @@
     body { margin:0; color:var(--ink); background:var(--paper); font-family:'DM Sans',sans-serif; }
     h1,h2,h3,.brand { font-family:'Manrope',sans-serif; }
     a { color:inherit; }
-    .site-nav { max-width:1200px; margin:auto; padding:20px 28px; display:flex; align-items:center; justify-content:space-between; }
+    header { position:sticky; top:0; z-index:1000; background:#fff; border-bottom:1px solid var(--line); }
+    .site-nav { max-width:1440px; margin:auto; padding:22px 36px; display:flex; align-items:center; justify-content:space-between; }
     .brand { display:flex; align-items:center; color:var(--ink); text-decoration:none; }
-    .brand img { display:block; width:46px; height:40px; object-fit:contain; }
-    .brand-name { margin-left:9px; font-size:21px; font-weight:800; letter-spacing:-.8px; white-space:nowrap; }
+    .brand img { display:block; width:56px; height:49px; object-fit:contain; }
+    .brand-name { margin-left:10px; font-size:25px; font-weight:800; letter-spacing:-.9px; white-space:nowrap; }
     .brand-name .park { color:#e88736; }
     .brand-name .guide { color:var(--green); }
     .brand-mark { display:grid; place-items:center; width:36px; height:36px; background:var(--green); color:var(--lime); border-radius:12px; font-size:19px; }
     .nav-links { display:flex; align-items:center; gap:32px; }
-    .nav-links a { text-decoration:none; color:#46544b; font-size:14px; font-weight:600; }
+    .nav-links a { text-decoration:none; color:#46544b; font-size:15px; font-weight:600; }
     .nav-links a:hover { color:var(--green); }
     .nav-actions { display:flex; align-items:center; gap:18px; }
     .nav-login { text-decoration:none; color:var(--ink); font-size:14px; font-weight:700; }
@@ -59,8 +60,10 @@
     .step-number { display:grid; place-items:center; width:43px; height:43px; border-radius:14px; background:#eef4e8; color:var(--green); font-size:17px; }
     .step h3 { margin:20px 0 8px; font-size:18px; font-weight:800; letter-spacing:-.4px; }
     .step p { margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
-    .owner-cta { display:flex; align-items:center; justify-content:space-between; gap:30px; margin-top:25px; padding:31px 34px; border-radius:20px; color:#fff; background:var(--green); }
-    .owner-cta h3 { margin:0 0 5px; font-size:21px; font-weight:800; }.owner-cta p { margin:0; color:#d5e2d7; font-size:14px; }
+    .owner-cta { display:flex; align-items:center; justify-content:space-between; gap:30px; min-height:400px; overflow:hidden; margin-top:25px; padding:30px 48px; border-radius:20px; color:#fff; background:var(--green); }
+    .owner-cta-copy { max-width:470px; }
+    .owner-cta h3 { margin:0 0 8px; font-size:clamp(23px,3vw,32px); font-weight:800; letter-spacing:-.8px; }.owner-cta p { margin:0; color:#d5e2d7; font-size:15px; line-height:1.7; }
+    .owner-app-shot { align-self:flex-end; display:block; width:auto; height:370px; max-width:42%; object-fit:contain; object-position:center bottom; border:6px solid #fff; border-radius:25px; box-shadow:0 18px 44px #10251b55; }
     .owner-cta .btn-guide { flex:none; color:var(--ink); background:var(--lime); }
     .faq-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:start; }
     .faq-list { border-top:1px solid var(--line); }.faq-item { padding:20px 0; border-bottom:1px solid var(--line); }
@@ -71,7 +74,7 @@
     footer { padding:26px 28px; background:#17251e; color:#c5d0c8; }.footer-inner { max-width:1120px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }.footer-brand { color:#fff; }.footer-brand img { background:#fff; border-radius:6px; padding:3px; }.footer-note { font-size:12px; }
     .modal-content { border:0; border-radius:18px; overflow:hidden; }.modal-header { background:var(--green); color:white; }.modal-header .close { color:white; text-shadow:none; opacity:1; }.modal-footer .btn-warning { background:var(--lime); border-color:var(--lime); color:var(--ink); font-weight:700; }
     @media(max-width:850px) { .nav-links { gap:18px; }.hero { grid-template-columns:1fr; gap:28px; padding-top:28px; }.hero-copy { max-width:560px; }.hero-visual { max-width:650px; width:100%; margin:auto; }.steps { gap:14px; }.step { padding:20px 17px; }.faq-grid { gap:30px; } }
-    @media(max-width:620px) { .site-nav { padding:15px 19px; flex-wrap:wrap; gap:14px; }.nav-links { order:3; width:100%; justify-content:space-between; padding:9px 0 0; border-top:1px solid var(--line); }.nav-links a { font-size:12px; }.nav-actions { gap:12px; }.nav-login { font-size:13px; }.nav-actions .btn-guide { padding:10px 14px; font-size:12px; }.hero { padding:27px 20px 56px; }.hero h1 { letter-spacing:-2.5px; }.hero-copy { font-size:15px; }.hero-visual { min-height:0; margin-top:10px; }.app-preview { height:min(72vh,570px); border-width:6px; border-radius:23px; }.section { padding:62px 20px; }.steps { grid-template-columns:1fr; }.owner-cta { align-items:flex-start; flex-direction:column; padding:25px; }.faq-grid { grid-template-columns:1fr; gap:20px; }.contact-inner,.footer-inner { align-items:flex-start; flex-direction:column; }.footer-inner { gap:13px; } }
+    @media(max-width:620px) { .site-nav { padding:13px 19px; flex-wrap:wrap; gap:14px; }.brand img { width:46px; height:41px; }.brand-name { font-size:22px; }.nav-links { order:3; width:100%; justify-content:space-between; padding:9px 0 0; border-top:1px solid var(--line); }.nav-links a { font-size:12px; }.nav-actions { gap:12px; }.nav-login { font-size:13px; }.nav-actions .btn-guide { padding:10px 14px; font-size:12px; }.hero { padding:27px 20px 56px; }.hero h1 { letter-spacing:-2.5px; }.hero-copy { font-size:15px; }.hero-visual { min-height:0; margin-top:10px; }.app-preview { height:min(72vh,570px); border-width:6px; border-radius:23px; }.section { padding:62px 20px; }.steps { grid-template-columns:1fr; }.owner-cta { min-height:0; align-items:center; flex-direction:column; gap:22px; padding:27px 23px 0; text-align:center; }.owner-cta-copy { max-width:100%; }.owner-app-shot { align-self:center; width:auto; height:min(390px,58vh); max-width:88%; }.faq-grid { grid-template-columns:1fr; gap:20px; }.contact-inner,.footer-inner { align-items:flex-start; flex-direction:column; }.footer-inner { gap:13px; } }
   </style>
 </head>
 <body>
@@ -105,7 +108,7 @@
           <article class="step"><span class="step-number"><i class="bi bi-calendar2-check"></i></span><h3>Choose your spot</h3><p>Review the details and make a reservation that works for your plans.</p></article>
           <article class="step"><span class="step-number"><i class="bi bi-car-front"></i></span><h3>Arrive with ease</h3><p>Follow your booking details, park, and spend your time where you meant to go.</p></article>
         </div>
-        <div class="owner-cta" id="for-owners"><div><h3>Have a parking space to share?</h3><p>List your space on ParkGuide and help drivers find a place nearby.</p></div><a class="btn-guide" href="register.html?type=owner">List your space <i class="bi bi-arrow-up-right"></i></a></div>
+        <div class="owner-cta" id="for-owners"><div class="owner-cta-copy"><div class="section-label" style="color:var(--lime);margin-bottom:10px">For space owners</div><h3>Have a parking space to share?</h3><p>List your space on ParkGuide and help drivers find a place nearby.</p><div class="hero-actions"><a class="btn-guide" href="register.html?type=owner">List your space <i class="bi bi-arrow-up-right"></i></a></div></div><img class="owner-app-shot" src="owner-parking-app.png" alt="ParkGuide owner app listing a private parking spot with availability and an Edit listing button" loading="lazy" /></div>
       </div>
     </section>
 
