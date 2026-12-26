@@ -63,7 +63,8 @@
     .owner-cta { display:flex; align-items:center; justify-content:space-between; gap:30px; min-height:400px; overflow:hidden; margin-top:25px; padding:30px 48px; border-radius:20px; color:#fff; background:var(--primary); }
     .owner-cta-copy { max-width:470px; }
     .owner-cta h3 { margin:0 0 8px; font-size:clamp(23px,3vw,32px); font-weight:800; letter-spacing:-.8px; }.owner-cta p { margin:0; color:#d3e5f5; font-size:15px; line-height:1.7; }
-    .owner-app-shot { align-self:flex-end; display:block; width:auto; height:370px; max-width:42%; object-fit:contain; object-position:center bottom; border:6px solid #fff; border-radius:25px; box-shadow:0 18px 44px #082c5055; }
+    .owner-phone-preview { position:relative; flex:none; align-self:flex-end; width:clamp(215px,22vw,270px); aspect-ratio:2 / 3; overflow:hidden; border-radius:12% / 8%; box-shadow:0 18px 44px #082c5055; }
+    .owner-phone-preview img { position:absolute; top:0; left:50%; transform:translateX(-50%); display:block; width:150%; height:100%; max-width:none; }
     .owner-cta .btn-guide { flex:none; color:var(--ink); background:var(--accent); }
     .faq-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:start; }
     .faq-list { border-top:1px solid var(--line); }.faq-item { padding:20px 0; border-bottom:1px solid var(--line); }
@@ -78,14 +79,40 @@
     .brand img { width:210px; height:64px; object-fit:contain; }
     .footer-brand img { width:190px; height:60px; }
     @media(max-width:620px) { .brand img { width:150px; height:49px; } }
+    .nav-menu { display:flex; align-items:center; gap:clamp(20px,3vw,48px); }
+    .menu-toggle { display:none; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--primary); cursor:pointer; }
+    .menu-toggle svg { width:24px; height:24px; }
+    .menu-toggle .close-icon, .menu-toggle[aria-expanded="true"] .open-icon { display:none; }
+    .menu-toggle[aria-expanded="true"] .close-icon { display:block; }
+    .menu-toggle:focus-visible, .nav-menu a:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+    @media(max-width:900px) {
+      .site-nav { position:relative; flex-wrap:wrap; gap:0; padding:12px 18px; }
+      .site-nav .brand img { width:150px; height:49px; }
+      .nav-menu { width:100%; display:flex; flex-direction:column; align-items:stretch; gap:14px; padding-top:14px; }
+      .nav-links, .nav-actions { display:flex; flex-direction:column; align-items:stretch; width:100%; gap:4px; padding:0; border:0; }
+      .nav-links a, .nav-login { padding:12px 14px; border-radius:10px; font-size:15px; }
+      .nav-links a:hover, .nav-login:hover { background:var(--paper); }
+      .nav-actions .btn-guide { padding:13px 16px; text-align:center; font-size:15px; }
+      .nav-ready .menu-toggle { display:flex; }
+      .nav-ready .nav-menu { display:none; position:absolute; top:100%; left:0; right:0; padding:14px 18px 20px; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 14px 25px #102d4820; max-height:calc(100dvh - 74px); overflow:auto; }
+      .nav-ready .nav-menu.is-open { display:flex; }
+    }
+    section[id], .owner-cta[id] { scroll-margin-top:90px; }
+    @media(max-width:620px) { .owner-phone-preview { align-self:center; width:min(64vw,250px,38vh); } }
   </style>
 </head>
 <body>
   <header>
     <nav class="site-nav" aria-label="Main navigation">
       <a class="brand" href="index.html"><img src="parkguide.png" alt="ParkGuide home" /></a>
-      <div class="nav-links"><a href="map.html">Explore map</a><a href="#how-it-works">How it works</a><a href="#for-owners">For space owners</a><a href="#faq">FAQ</a></div>
-      <div class="nav-actions"><a class="nav-login" href="login.html">Log in</a><a class="btn-guide" href="register.html">Create account</a></div>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
+        <svg class="open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-links"><a href="map.html">Explore map</a><a href="#how-it-works">How it works</a><a href="#for-owners">For space owners</a><a href="#faq">FAQ</a></div>
+        <div class="nav-actions"><a class="nav-login" href="login.html">Log in</a><a class="btn-guide" href="register.html">Create account</a></div>
+      </div>
     </nav>
   </header>
 
@@ -112,7 +139,7 @@
           <article class="step"><span class="step-number"><i class="bi bi-calendar2-check"></i></span><h3>Choose your spot</h3><p>Review the details and make a reservation that works for your plans.</p></article>
           <article class="step"><span class="step-number"><i class="bi bi-car-front"></i></span><h3>Arrive with ease</h3><p>Follow your booking details, park, and spend your time where you meant to go.</p></article>
         </div>
-        <div class="owner-cta" id="for-owners"><div class="owner-cta-copy"><div class="section-label" style="color:var(--accent);margin-bottom:10px">For space owners</div><h3>Have a parking space to share?</h3><p>List your space on ParkGuide and help drivers find a place nearby.</p><div class="hero-actions"><a class="btn-guide" href="register.html?type=owner">List your space <i class="bi bi-arrow-up-right"></i></a></div></div><img class="owner-app-shot" src="owner-parking-app.png" alt="ParkGuide owner app listing a private parking spot with availability and an Edit listing button" loading="lazy" /></div>
+        <div class="owner-cta" id="for-owners"><div class="owner-cta-copy"><div class="section-label" style="color:var(--accent);margin-bottom:10px">For space owners</div><h3>Have a parking space to share?</h3><p>List your space on ParkGuide and help drivers find a place nearby.</p><div class="hero-actions"><a class="btn-guide" href="register.html?type=owner">List your space <i class="bi bi-arrow-up-right"></i></a></div></div><div class="owner-phone-preview"><img src="owner-parking-app.png" alt="ParkGuide owner app listing a private parking spot with availability and an Edit listing button" loading="lazy" /></div></div>
       </div>
     </section>
 
@@ -130,6 +157,27 @@
     <section class="contact-strip" id="contact"><div class="contact-inner"><div><strong>Need a hand finding your way?</strong><span>Start with the answers to common parking questions.</span></div><a class="btn-guide" href="#faq">Visit the FAQ <i class="bi bi-arrow-right"></i></a></div></section>
   </main>
   <footer><div class="footer-inner"><a class="brand footer-brand" href="index.html"><img src="parkguide.png" alt="ParkGuide home" /></a><span class="footer-note">© 2026 ParkGuide. Find your place, enjoy the ride.</span></div></footer>
+  <script>
+    const nav = document.querySelector('.site-nav');
+    const toggle = nav.querySelector('.menu-toggle');
+    const menu = document.getElementById('nav-menu');
+    nav.classList.add('nav-ready');
+    function setMenuOpen(open) {
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+    toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', event => { if (event.target.closest('a')) setMenuOpen(false); });
+    document.addEventListener('click', event => { if (!nav.contains(event.target)) setMenuOpen(false); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+    matchMedia('(min-width: 901px)').addEventListener('change', () => setMenuOpen(false));
+  </script>
 </body>
 </html>
 <!-- ParkGuide fresh Vercel deployment -->
