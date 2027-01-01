@@ -42,7 +42,21 @@
     .btn-quiet i { margin-left:7px; }
     .app-download { margin-top:24px; }
     .app-download-label { display:block; margin-bottom:8px; color:var(--muted); font-size:12px; font-weight:700; }
-    .store-badges { display:block; width:min(100%,368px); height:auto; border-radius:6px; }
+    .store-badges { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .google-badge { position:relative; display:block; width:140px; height:42px; overflow:hidden; }
+    .google-badge img { position:absolute; width:109.09%; height:auto; max-width:none; left:-4.55%; top:-52.12%; }
+    .appstore-badge { display:block; width:142px; height:auto; }
+    .store-badges button { padding:0; border:0; background:transparent; cursor:pointer; }
+    .store-badges button:focus-visible, .coming-soon button:focus-visible { outline:3px solid var(--primary); outline-offset:4px; }
+    .coming-soon { width:min(90vw,400px); padding:28px; border:1px solid var(--line); border-radius:20px; color:var(--ink); background:#fff; box-shadow:0 20px 60px #102d4840; }
+    .coming-soon::backdrop { background:#102d4880; }
+    .coming-soon h2 { margin:0 0 8px; font-size:26px; }
+    .coming-soon p { margin:0 0 20px; color:var(--muted); line-height:1.6; }
+    .coming-soon button { border:0; border-radius:999px; padding:11px 20px; background:var(--primary); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+    @media(max-width:620px) {
+      .google-badge { width:120px; height:36px; }
+      .appstore-badge { width:121.3px; }
+    }
     .trust-row { display:flex; align-items:center; gap:13px; margin-top:34px; color:var(--muted); font-size:12px; }
     .avatar-stack { display:flex; padding-left:5px; }
     .avatar { display:grid; place-items:center; width:31px; height:31px; margin-left:-5px; border:2px solid var(--paper); border-radius:50%; color:#16466c; background:#dcecf9; font-size:10px; font-weight:700; }
@@ -110,7 +124,7 @@
         <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
       </button>
       <div class="nav-menu" id="nav-menu">
-        <div class="nav-links"><a href="map.html">Explore map</a><a href="#how-it-works">How it works</a><a href="#for-owners">For space owners</a><a href="#faq">FAQ</a></div>
+        <div class="nav-links"><a href="map.html">Explore map</a><a href="#how-it-works">How it works</a><a href="#for-owners">For space owners</a><a href="#faq">FAQ</a><a href="contact.html">Contact</a></div>
         <div class="nav-actions"><a class="nav-login" href="login.html">Log in</a><a class="btn-guide" href="register.html">Create account</a></div>
       </div>
     </nav>
@@ -123,7 +137,10 @@
         <h1>Find your spot.<br /><span>Enjoy the ride.</span></h1>
         <p class="hero-copy">Less circling, more arriving. Discover convenient parking near where you’re going, and make every trip a little easier.</p>
         <div class="hero-actions"><a class="btn-guide btn-dark" href="map.html">Explore parking map <i class="bi bi-arrow-right"></i></a><a class="btn-quiet" href="#how-it-works">See how it works <i class="bi bi-play-circle"></i></a></div>
-        <div class="app-download"><span class="app-download-label">Get the app</span><img class="store-badges" src="app-store-badges.png" alt="Get it on Google Play and download on the App Store" /></div>
+        <div class="app-download"><span class="app-download-label">Get the app</span><div class="store-badges">
+          <button class="google-badge" type="button" data-store="Google Play" aria-label="Google Play, coming soon" aria-haspopup="dialog"><img src="googleplay.png" width="1200" height="675" alt="" /></button>
+          <button type="button" data-store="App Store" aria-label="App Store, coming soon" aria-haspopup="dialog"><img class="appstore-badge" src="appstore.png" width="738" height="219" alt="" /></button>
+        </div></div>
         <div class="trust-row"><span class="float-icon"><i class="bi bi-geo-alt"></i></span><span><strong>Start with the map</strong><br />Explore mapped parking locations near you.</span></div>
       </div>
       <div class="hero-visual"><img class="app-preview" src="parkguidemap.png" alt="ParkGuide mobile app preview showing a parking map and nearby parking spaces in San Fernando, La Union" /></div>
@@ -154,10 +171,25 @@
       </div>
     </section>
 
-    <section class="contact-strip" id="contact"><div class="contact-inner"><div><strong>Need a hand finding your way?</strong><span>Start with the answers to common parking questions.</span></div><a class="btn-guide" href="#faq">Visit the FAQ <i class="bi bi-arrow-right"></i></a></div></section>
+    <section class="contact-strip" id="contact"><div class="contact-inner"><div><strong>Need a hand finding your way?</strong><span>Send your questions to the Pwesto team.</span></div><a class="btn-guide" href="contact.html">Contact us <i class="bi bi-arrow-right"></i></a></div></section>
   </main>
   <footer><div class="footer-inner"><a class="brand footer-brand" href="index.html"><img src="parkguide.png" alt="Pwesto home" /></a><span class="footer-note">© 2026 Pwesto. Find your place, enjoy the ride.</span></div></footer>
+  <dialog class="coming-soon" id="store-dialog" aria-labelledby="store-dialog-title">
+    <h2 id="store-dialog-title">Coming soon</h2>
+    <p id="store-dialog-message"></p>
+    <form method="dialog"><button type="submit">Got it</button></form>
+  </dialog>
   <script>
+    const storeDialog = document.getElementById('store-dialog');
+    document.querySelectorAll('[data-store]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.getElementById('store-dialog-message').textContent = 'Pwesto on ' + button.dataset.store + ' is coming soon.';
+        storeDialog.showModal();
+      });
+    });
+    storeDialog.addEventListener('click', event => {
+      if (event.target === storeDialog) storeDialog.close();
+    });
     const nav = document.querySelector('.site-nav');
     const toggle = nav.querySelector('.menu-toggle');
     const menu = document.getElementById('nav-menu');
